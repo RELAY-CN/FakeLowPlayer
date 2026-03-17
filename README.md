@@ -11,21 +11,39 @@
 
 **不为此负责**  
 
-## 使用依赖
-> RELAY-CN Utils  
-> Jetty  
-
 ## Tags
 `红队` `攻击性`   
 
 ## 使用
-### 单个玩家
 ```text
-java -jar player.jar ip:port [passwd]
-```
-例子
-```text
-java -jar player.jar 1.1.1.1:5123 passwd
+用法: program -ip <ip> [--port <port>] [--passwd <password>] [-proxy <proxyFile>] [-threads <number>] [-chat <chatFile>] [-chatInterval <seconds>] [-names <nameFile>]
+
+参数:
+  -ip string
+        服务器IP地址 (必需)
+  -port int
+        服务器端口 (默认: 5123)
+  -passwd string
+        服务器密码 (可选)
+  -proxy string
+        代理文件路径，每行一个代理 (可选)
+        格式: socks4://ip:port 或 socks5://ip:port
+        SOCKS5认证: socks5://ip:port@user:passwd
+  -threads int
+        每个代理或直连的线程数/连接数 (默认: 1)
+  -chat string
+        聊天文件路径，每行一条消息 (可选)
+  -chatInterval int
+        发送聊天消息的间隔秒数 (默认: 30)
+  -names string
+        玩家名文件路径，每行一个名字，每个连接随机选择 (可选)
+
+示例:
+  program -ip 192.168.1.1
+  program -ip 192.168.1.1 -port 8080 -threads 10
+  program -ip 192.168.1.1 -proxy proxies.txt -threads 5
+  program -ip 192.168.1.1 -chat messages.txt -chatInterval 60
+  program -ip 192.168.1.1 -names playernames.txt -threads 10
 ```
 
 ## 其他
